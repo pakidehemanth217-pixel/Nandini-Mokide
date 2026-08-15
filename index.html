@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 18th Birthday, Vanjii! ✨</title>
+    <!-- Google Fonts for a fresh, modern, and romantic feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS for clean, rapid layout styling -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Canvas Confetti for celebrations -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #fae8ff 100%);
+            color: #4a5568;
+            overflow-x: hidden;
+        }
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 20px 40px rgba(244, 114, 182, 0.15);
+        }
+        .shake {
+            animation: shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        /* Hide pages by default */
+        .page {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+        }
+        .page.active {
+            display: flex;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- MAIN APP CONTAINER -->
+    <main id="app-container" class="w-full max-w-lg mx-auto">
+
+        <!-- ================= PAGE 1: SECURITY CHECK ================= -->
+        <section id="page-1" class="page active flex-col items-center justify-center glass-card rounded-3xl p-8 text-center">
+            <div class="w-16 h-16 bg-pink-100 text-pink-500 rounded-full flex items-center justify-center text-2xl mb-4 shadow-inner">🤗</div>
+            <h1 class="text-2xl font-bold text-gray-800 mb-2 serif-font">Welcome Madam Garu</h1>
+            <p class="text-sm text-gray-600 mb-6">Security Check: Enter the birthday of the prettiest queen 💕 <br><span class="text-xs text-pink-400 font-semibold">(DDMM format)</span></p>
+            
+            <div id="p1-box" class="w-full max-w-xs space-y-4">
+                <input type="password" id="p1-input" maxlength="4" placeholder="••••" class="w-full text-center tracking-[1em] text-xl py-3 px-4 rounded-2xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white/50 text-gray-700">
+                <button onclick="checkPage1()" class="w-full py-3 bg-gradient-to-r from-pink-500 to-rose-400 text-white font-semibold rounded-2xl shadow-lg shadow-pink-500/30 hover:opacity-95 transition active:scale-95 cursor-pointer">Unlock Gate ✨</button>
+                <p id="p1-error" class="text-xs text-rose-500 font-medium h-4"></p>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2: MCQ & SECRET RESPONSE VAULT ================= -->
+        <section id="page-2" class="page flex-col w-full glass-card rounded-3xl p-6 sm:p-8 max-h-[85vh] overflow-y-auto">
+            <div class="text-center mb-6">
+                <span class="text-xs font-bold tracking-widest text-pink-500 uppercase bg-pink-100 px-3 py-1 rounded-full">Part 1</span>
+                <h2 class="text-2xl font-bold text-gray-800 mt-2 serif-font">Birthday Test 😝</h2>
+            </div>
+
+            <div class="space-y-6 w-full text-sm">
+                <!-- Q1 -->
+                <div class="bg-white/60 p-4 rounded-2xl border border-pink-100 shadow-sm">
+                    <p class="font-semibold text-gray-700 mb-3">1. Idharam matladatam start chesi enni years avthundi?</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-2 cursor-pointer p-2 rounded-xl hover:bg-pink-50 transition"><input type="radio" name="q1" value="A" class="text-pink-500 focus:ring-pink-400"> A) 1 year</label>
+                        <label class="flex items-center gap-2 cursor-pointer p-2 rounded-xl hover:bg-pink-50 transition"><input type="radio" name="q1" value="B" class="text-pink-500 focus:ring-pink-400"> B) 2 years</label>
+                        <label class="flex items-center gap-2 cursor-pointer p-2 rounded-xl hover:bg-pink-50 transition"><input type="radio" name="q1" value="C" class="text-pink-500 focus:ring-pink-400"> C) 18 years</label>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="bg-white/60 p-4 rounded-2xl border border-pink-100 shadow-sm">
+                    <p class="font-semibold text-gray-700 mb-3">2. Ni dresses lo a dress ante naku istam?</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-2 cursor-pointer p-2 rounded-xl hover:bg-pink-50 transition"><input type="radio" name="q2" value="A" class="text-pink-500 focus:ring-pink-400"> A) Blue</label>
+                        <label class="flex items-center gap-2 cursor-pointer p-2 rounded-xl hover:bg-pink-50 transition"><input type="radio" name="q2" value="B" class="text-pink-500 focus:ring-pink-400"> B) Red</label>
+                        <label class="flex items-center gap-2 cursor-pointer p-2 rounded-xl hover:bg-pink-50 transition"><input type="radio" name="q2" value="C" class="text-pink-500 focus:ring-pink-400"> C) Gold</label>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="bg-white/60 p-4 rounded-2xl border border-pink-100 shadow-sm">
+                    <p class="font-semibold text-gray-700 mb-3">3. Future lo anukokunda godava padithe em chestav?</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-2 cursor-pointer p-2 rounded-xl hover:bg-pink-50 transition"><input type="radio" name="q3" value="A" class="text-pink-500 focus:ring-pink-400"> A) Nene Sorry Cheptha</label>
+                        <label class="flex items-center gap-2 cursor-pointer p-2 rounded-xl hover:bg-pink-50 transition"><input type="radio" name="q3" value="B" class="text-pink-500 focus:ring-pink-400"> B) Nuve sorry cheppali Kadha</label>
+                        <label class="flex items-center gap-2 cursor-pointer p-2 rounded-xl hover:bg-pink-50 transition"><input type="radio" name="q3" value="C" class="text-pink-500 focus:ring-pink-400"> C) Bokka le manaki fight endhuku vastadhi</label>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="bg-white/60 p-4 rounded-2xl border border-pink-100 shadow-sm">
+                    <p class="font-semibold text-gray-700 mb-3">4. Future lo avoid Chestava nannu</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-2 cursor-pointer p-2 rounded-xl hover:bg-pink-50 transition"><input type="radio" name="q4" value="A" class="text-pink-500 focus:ring-pink-400"> A) Yes</label>
+                        <label class="flex items-center gap-2 cursor-pointer p-2 rounded-xl hover:bg-pink-50 transition"><input type="radio" name="q4" value="B" class="text-pink-500 focus:ring-pink-400"> B) No</label>
+                        <label class="flex items-center gap-2 cursor-pointer p-2 rounded-xl hover:bg-pink-50 transition"><input type="radio" name="q4" value="C" class="text-pink-500 focus:ring-pink-400"> C) Adhi cheppalenu</label>
+                    </div>
+                </div>
+
+                <!-- Part B: Yes/No Toggles -->
+                <div class="bg-white/60 p-4 rounded-2xl border border-pink-100 shadow-sm space-y-4">
+                    <p class="font-bold text-gray-800 text-center border-b border-pink-100 pb-2">Quick Vibe Check 💭</p>
+                    <div class="flex items-center justify-between"><span class="text-gray-600">Ever Liked me?</span><select class="yn-q bg-white border border-pink-200 rounded-lg px-2 py-1"><option value="">Select</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+                    <div class="flex items-center justify-between"><span class="text-gray-600">Did you miss me at any time?</span><select class="yn-q bg-white border border-pink-200 rounded-lg px-2 py-1"><option value="">Select</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+                    <div class="flex items-center justify-between"><span class="text-gray-600">Saved my photo?</span><select class="yn-q bg-white border border-pink-200 rounded-lg px-2 py-1"><option value="">Select</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+                    <div class="flex items-center justify-between"><span class="text-gray-600">Ignore my text?</span><select class="yn-q bg-white border border-pink-200 rounded-lg px-2 py-1"><option value="">Select</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+                    <div class="flex items-center justify-between"><span class="text-gray-600">Am I special to you?</span><select class="yn-q bg-white border border-pink-200 rounded-lg px-2 py-1"><option value="">Select</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+                </div>
+
+                <!-- Part C: Open Text Secret Vault -->
+                <div class="bg-white/60 p-4 rounded-2xl border border-pink-100 shadow-sm space-y-4">
+                    <p class="font-bold text-gray-800 text-center border-b border-pink-100 pb-2">Secret Response Vault 💌</p>
+                    
+                    <div>
+                        <label class="block text-gray-600 font-medium mb-1">10. Naa gurinchi okka vishayam telusukune chance iste, em telusukovali anukuntav?</label>
+                        <textarea class="secret-ta w-full p-3 rounded-xl border border-pink-200 bg-white/80 focus:outline-none focus:ring-2 focus:ring-pink-400 text-sm" rows="2" placeholder="Type your answer (max 50 words)..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-600 font-medium mb-1">11. Natho cheppalani anukoni, ippativaraku cheppakunda unnad edaina unda?</label>
+                        <textarea class="secret-ta w-full p-3 rounded-xl border border-pink-200 bg-white/80 focus:outline-none focus:ring-2 focus:ring-pink-400 text-sm" rows="2" placeholder="Type your answer (max 50 words)..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-600 font-medium mb-1">12. Nee life lo na place enti?</label>
+                        <textarea class="secret-ta w-full p-3 rounded-xl border border-pink-200 bg-white/80 focus:outline-none focus:ring-2 focus:ring-pink-400 text-sm" rows="2" placeholder="Type your answer (max 50 words)..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-600 font-medium mb-1">13. Manam iddaram ala continuous ga okari kallaloki okaru chusthu unte… em jaruguthundi anukuntav?( just asking 😅 )</label>
+                        <textarea class="secret-ta w-full p-3 rounded-xl border border-pink-200 bg-white/80 focus:outline-none focus:ring-2 focus:ring-pink-400 text-sm" rows="2" placeholder="Type your answer (max 50 words)..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-600 font-medium mb-1">14. Mana connection temporary aa, leka long-lasting ani anukuntunnava?</label>
+                        <textarea class="secret-ta w-full p-3 rounded-xl border border-pink-200 bg-white/80 focus:outline-none focus:ring-2 focus:ring-pink-400 text-sm" rows="2" placeholder="Type your answer (max 50 words)..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-600 font-medium mb-1">15. Chance unte… mana iddari madhya emaina change cheyyali anukuntava?</label>
+                        <textarea class="secret-ta w-full p-3 rounded-xl border border-pink-200 bg-white/80 focus:outline-none focus:ring-2 focus:ring-pink-400 text-sm" rows="2" placeholder="Type your answer (max 50 words)..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-600 font-medium mb-1">16. Nijamga cheppalante… mana iddaram nee drushtilo enti?</label>
+                        <textarea class="secret-ta w-full p-3 rounded-xl border border-pink-200 bg-white/80 focus:outline-none focus:ring-2 focus:ring-pink-400 text-sm" rows="2" placeholder="Type your answer (max 50 words)..."></textarea>
+                    </div>
+                </div>
+
+                <p id="vault-error" class="text-xs text-rose-500 font-medium text-center h-4"></p>
+                <button onclick="validatePage2()" class="w-full py-3 bg-gradient-to-r from-pink-500 to-rose-400 text-white font-semibold rounded-2xl shadow-lg shadow-pink-500/30 hover:opacity-95 transition active:scale-95 cursor-pointer">Continue ✨</button>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3: FAMILY BLESSING MILESTONE ================= -->
+        <section id="page-3" class="page flex-col items-center justify-center glass-card rounded-3xl p-8 text-center">
+            <div class="w-16 h-16 bg-pink-100 text-pink-500 rounded-full flex items-center justify-center text-2xl mb-4 shadow-inner">💫</div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2 serif-font">Time Flies When You're Cute</h2>
+            <p class="text-sm text-gray-600 mb-6">How many years has your smile been the favorite part of everyone’s day?</p>
+            
+            <div id="p3-box" class="w-full max-w-xs space-y-4">
+                <input type="text" id="p3-input" placeholder="Enter number..." class="w-full text-center text-lg py-3 px-4 rounded-2xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white/50 text-gray-700">
+                <button onclick="checkPage3()" class="w-full py-3 bg-gradient-to-r from-pink-500 to-rose-400 text-white font-semibold rounded-2xl shadow-lg shadow-pink-500/30 hover:opacity-95 transition active:scale-95 cursor-pointer">Verify Age ✨</button>
+                <p id="p3-error" class="text-xs text-rose-500 font-medium h-4"></p>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 4: HEARTFELT REVEAL ================= -->
+        <section id="page-4" class="page flex-col items-center justify-center glass-card rounded-3xl p-8 text-center">
+            <div class="space-y-4 mb-8">
+                <p class="text-lg text-pink-500 font-medium serif-font">Dear</p>
+                <h2 class="text-4xl font-extrabold text-gray-800 serif-font tracking-wide">Vanjii</h2>
+                <p class="text-sm text-gray-600 leading-relaxed max-w-xs mx-auto">
+                    For 18 years, you’ve filled the lives of the people around you with happiness. Now, it’s all about your joy, your smile, and celebrating you—starting with something special I made just for you.
+                </p>
+            </div>
+            <button onclick="nextPage(5)" class="w-full max-w-xs py-3 bg-gradient-to-r from-pink-500 to-rose-400 text-white font-semibold rounded-2xl shadow-lg shadow-pink-500/30 hover:opacity-95 transition active:scale-95 cursor-pointer">Read Your Personal Fan Letter ✨</button>
+        </section>
+
+        <!-- ================= PAGE 5: THE LETTER ================= -->
+        <section id="page-5" class="page flex-col w-full glass-card rounded-3xl p-6 sm:p-8 max-h-[85vh] overflow-y-auto">
+            <div class="text-center mb-4">
+                <h2 class="text-2xl font-bold text-gray-800 serif-font">Personal Letter 💌</h2>
+            </div>
+            <div class="bg-white/70 p-6 rounded-2xl border border-pink-100 shadow-inner text-gray-700 text-sm leading-relaxed space-y-4 whitespace-pre-line serif-font">
+Dear madam,
+
+To be honest, Mogulapally lo adho function lo pic chusi ni instagram id search chessindhi nene, request pettindhi nene. Endhukante ipatike chala time waste chesina inka enni rojulu ila waste cheddam ani chesina kani message chese antha dhairyam ledhu. Thank you so much madam, 07/07/2024 roju message chesinanduku, lekapothe inka alane chustu kurchune vanni kavachu may be.
+
+From that day, attraction o thelvadh ala connect aypoina, asalu parichaym lekunda non-stop maltadela chesinav, first time hostel ki vellinapudu em anipivaledu but malli vachav kadha bdy ki ani, apudu matram adho kochem miss ayina, ah time nuchi miku eppudu holidays istaru ani wait chesina ( endhuko naku thelvadhu ). Special bond for a special person.
+
+Manam meet ayyi 2 years avthundi ante inka nammakam ratle naku. But em chestam ala aypoinay days fast ga. Inko vishayam cheppala, chala lows chusina na B.tech life lo thelusu kadha, parents ke chepukole but nitho matldithe kasepu ah tensions marchipotha, niku thelvadh kani chala sarlu dipression pokunda kapadav thelusa nannu.
+
+That innocent texting clg lo unnapudu, "Bams busy ah..", "Busy ah sir..", konni sarlu situation baleka ignore chesin unta sorry for that, kani alatni message enni sarlu vaste antha happy ga unta nenu.
+
+Finally future lo ekkada unna Bams ani okadu unnadu ani marchipoku!
+
+Your Bams Hemanth</div>
+            <button onclick="nextPage(6)" class="mt-6 w-full py-3 bg-gradient-to-r from-pink-500 to-rose-400 text-white font-semibold rounded-2xl shadow-lg shadow-pink-500/30 hover:opacity-95 transition active:scale-95 cursor-pointer">Continue to Next ✨</button>
+        </section>
+
+        <!-- ================= PAGE 6: NICKNAME GATE ================= -->
+        <section id="page-6" class="page flex-col items-center justify-center glass-card rounded-3xl p-8 text-center">
+            <div class="w-16 h-16 bg-rose-100 text-rose-500 rounded-full flex items-center justify-center text-2xl mb-4 shadow-inner">🛑</div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2 serif-font">STOP STOP</h2>
+            <p class="text-sm text-gray-600 mb-6">nenu a nickname tho pilustanu ninnu</p>
+            
+            <div id="p6-box" class="w-full max-w-xs space-y-4">
+                <input type="text" id="p6-input" placeholder="Enter nickname..." class="w-full text-center text-lg py-3 px-4 rounded-2xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white/50 text-gray-700">
+                <button onclick="checkPage6()" class="w-full py-3 bg-gradient-to-r from-pink-500 to-rose-400 text-white font-semibold rounded-2xl shadow-lg shadow-pink-500/30 hover:opacity-95 transition active:scale-95 cursor-pointer">Submit ✨</button>
+                <p id="p6-error" class="text-xs text-rose-500 font-medium h-4"></p>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 7: MY 18 WISHES (OPTIONAL / NO MANDATORY CHECK) ================= -->
+        <section id="page-7" class="page flex-col w-full glass-card rounded-3xl p-6 sm:p-8 max-h-[85vh] overflow-y-auto">
+            <div class="text-center mb-4">
+                <h2 class="text-2xl font-bold text-gray-800 serif-font">18 Wishes ✨</h2>
+                <p class="text-xs text-pink-500 font-medium mt-1">Promise: not immediately, but definitely fulfill chestha, kani possible ayyevi pettu 😅</p>
+            </div>
+            
+            <div id="wishes-container" class="space-y-3 mb-6">
+                <!-- Javascript will generate 18 wish boxes here -->
+            </div>
+            <!-- No error required text since Page 7 is now completely optional -->
+            <button onclick="nextPage(8)" class="w-full py-3 bg-gradient-to-r from-pink-500 to-rose-400 text-white font-semibold rounded-2xl shadow-lg shadow-pink-500/30 hover:opacity-95 transition active:scale-95 cursor-pointer">View Favorite Photos ✨</button>
+        </section>
+
+        <!-- ================= PAGE 8: FAVORITE PHOTOS VAULT ================= -->
+        <section id="page-8" class="page flex-col w-full glass-card rounded-3xl p-6 sm:p-8 max-h-[85vh] overflow-y-auto">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 serif-font">My Favorite Kind of Trouble 📸</h2>
+                <p class="text-xs text-gray-500 mt-1">Unlock all 3 photo memories to proceed!</p>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Photo 1: Slider Lock (Height increased further to h-[500px]) -->
+                <div class="bg-white/60 p-4 rounded-2xl border border-pink-100 text-center space-y-3">
+                    <p class="text-xs font-bold text-pink-500 uppercase tracking-wider">Memory 1</p>
+                    <p class="text-sm font-semibold text-gray-700">Drag until prettiest face appears...</p>
+                    <div id="p1-blur-card" class="relative w-full h-[500px] bg-pink-100 rounded-xl overflow-hidden flex items-center justify-center filter blur-sm transition duration-300">
+                        <img src="Pic1.jpg" alt="Memory 1" class="w-full h-full object-cover">
+                    </div>
+                    <input type="range" min="0" max="100" value="0" id="photo1-slider" oninput="unlockPhoto1(this.value)" class="w-full accent-pink-500 cursor-pointer">
+                    <p id="p1-status" class="text-xs text-rose-500 font-medium">Locked 🔒</p>
+                </div>
+
+                <!-- Photo 2: Mood Tap -->
+                <div class="bg-white/60 p-4 rounded-2xl border border-pink-100 text-center space-y-3">
+                    <p class="text-xs font-bold text-pink-500 uppercase tracking-wider">Memory 2</p>
+                    <p class="text-sm font-semibold text-gray-700">Tap the correct mood to unwrap:</p>
+                    <div class="flex justify-center gap-2">
+                        <button onclick="checkPhoto2('Cute')" class="px-4 py-2 bg-white border border-pink-200 text-gray-700 rounded-xl text-sm font-medium hover:bg-pink-50 transition cursor-pointer">A) Cute</button>
+                        <button onclick="checkPhoto2('Pretty')" class="px-4 py-2 bg-white border border-pink-200 text-gray-700 rounded-xl text-sm font-medium hover:bg-pink-50 transition cursor-pointer">B) Pretty</button>
+                        <button onclick="checkPhoto2('Pure Angel')" class="px-4 py-2 bg-pink-500 text-white rounded-xl text-sm font-semibold shadow-sm hover:opacity-90 transition cursor-pointer">C) Pure Angel</button>
+                    </div>
+                    <p id="p2-status" class="text-xs text-rose-500 font-medium">Locked 🔒</p>
+                </div>
+
+                <!-- Photo 3: Favorite Reveal -->
+                <div class="bg-white/60 p-4 rounded-2xl border border-pink-100 text-center space-y-3">
+                    <p class="text-xs font-bold text-pink-500 uppercase tracking-wider">Memory 3</p>
+                    <p class="text-sm font-semibold text-gray-700">Want to see my favorite pic of yours?</p>
+                    <button onclick="unlockPhoto3()" id="p3-unlock-btn" class="px-5 py-2.5 bg-gradient-to-r from-pink-500 to-rose-400 text-white rounded-xl text-sm font-semibold shadow-md hover:opacity-95 transition cursor-pointer">Yes ✨</button>
+                    <p id="p3-status" class="text-xs text-rose-500 font-medium">Locked 🔒</p>
+                </div>
+            </div>
+
+            <button id="p8-next-btn" onclick="nextPage(9)" disabled class="mt-6 w-full py-3 bg-gray-300 text-gray-500 font-semibold rounded-2xl shadow-none cursor-not-allowed transition">Enter Memory Lane ✨</button>
+        </section>
+
+        <!-- ================= PAGE 9: MEMORY LANE (Height increased further to h-[530px]) ================= -->
+        <section id="page-9" class="page flex-col w-full glass-card rounded-3xl p-6 sm:p-8 max-h-[85vh] overflow-y-auto">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 serif-font">A Little Walk Down Memory Lane 🎞️</h2>
+            </div>
+
+            <div class="space-y-6">
+                <div class="bg-white/70 p-4 rounded-2xl border border-pink-100 shadow-sm text-center space-y-3">
+                    <div class="w-full h-[530px] rounded-xl overflow-hidden shadow-inner bg-white p-2">
+                        <img src="Pic1.jpg" alt="Memory 1" class="w-full h-full object-cover rounded-lg">
+                    </div>
+                    <p class="text-sm font-medium text-gray-700 italic">"The dress is beautiful, but your smile is the real highlight. ❤️"</p>
+                </div>
+
+                <div class="bg-white/70 p-4 rounded-2xl border border-pink-100 shadow-sm text-center space-y-3">
+                    <div class="w-full h-[530px] rounded-xl overflow-hidden shadow-inner bg-white p-2">
+                        <img src="Pic2.jpg" alt="Memory 2" class="w-full h-full object-cover rounded-lg">
+                    </div>
+                    <p class="text-sm font-medium text-gray-700 italic">"My favourite colour was already blue, but after seeing you in it, I love it even more. 💙✨"</p>
+                </div>
+
+                <div class="bg-white/70 p-4 rounded-2xl border border-pink-100 shadow-sm text-center space-y-3">
+                    <div class="w-full h-[530px] rounded-xl overflow-hidden shadow-inner bg-white p-2">
+                        <img src="Pic3.jpg" alt="Memory 3" class="w-full h-full object-cover rounded-lg">
+                    </div>
+                    <p class="text-sm font-medium text-gray-700 italic">"Honestly, you look so beautiful in this. ❤️ (Red shirt 😅)"</p>
+                </div>
+            </div>
+
+            <button onclick="nextPage(10)" class="mt-6 w-full py-3 bg-gradient-to-r from-pink-500 to-rose-400 text-white font-semibold rounded-2xl shadow-lg shadow-pink-500/30 hover:opacity-95 transition active:scale-95 cursor-pointer">Continue to Final Gate ✨</button>
+        </section>
+
+        <!-- ================= PAGE 10: CURIOSITY QUESTION GATE ================= -->
+        <section id="page-10" class="page flex-col w-full glass-card rounded-3xl p-6 sm:p-8">
+            <div class="text-center mb-6">
+                <span class="text-xs font-bold tracking-widest text-pink-500 uppercase bg-pink-100 px-3 py-1 rounded-full">Gatekeeper</span>
+                <h2 class="text-2xl font-bold text-gray-800 mt-2 serif-font">Serious Business... 🧐</h2>
+                <p class="text-xs text-gray-600 mt-1">Before you see the final gift, you need to clear these two serious agreements!</p>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Q1 -->
+                <div id="gate-q1-container" class="bg-white/70 p-4 rounded-2xl border border-pink-100 shadow-sm space-y-3">
+                    <p class="font-semibold text-gray-800 text-sm">1. Next birthday ki appointment istha ani promise chey!</p>
+                    <div class="space-y-2">
+                        <button onclick="answerGate1('A')" class="w-full text-left px-4 py-2.5 bg-white border border-pink-200 rounded-xl text-sm font-medium hover:bg-pink-50 transition cursor-pointer">A. Pakka</button>
+                        <button onclick="answerGate1('B')" class="w-full text-left px-4 py-2.5 bg-white border border-pink-200 rounded-xl text-sm font-medium hover:bg-pink-50 transition cursor-pointer">B. Emo chudham</button>
+                    </div>
+                    <p id="gate1-error" class="text-xs text-rose-500 font-medium h-4"></p>
+                </div>
+
+                <!-- Q2 (Hidden initially) -->
+                <div id="gate-q2-container" class="bg-white/70 p-4 rounded-2xl border border-pink-100 shadow-sm space-y-3 hidden opacity-0 transition duration-500">
+                    <p class="font-semibold text-gray-800 text-sm">2. Mi friends lo naku set chestava ledha?</p>
+                    <div class="space-y-2">
+                        <button onclick="answerGate2('A')" class="w-full text-left px-4 py-2.5 bg-white border border-pink-200 rounded-xl text-sm font-medium hover:bg-pink-50 transition cursor-pointer">A. Pakka chesta</button>
+                        <button onclick="answerGate2('B')" class="w-full text-left px-4 py-2.5 bg-white border border-pink-200 rounded-xl text-sm font-medium hover:bg-pink-50 transition cursor-pointer">B. Assal cheyanu</button>
+                    </div>
+                    <p id="gate2-error" class="text-xs text-rose-500 font-medium h-4"></p>
+                </div>
+
+                <button id="final-unlock-btn" onclick="nextPage(11)" disabled class="w-full py-3 bg-gray-300 text-gray-500 font-semibold rounded-2xl shadow-none cursor-not-allowed transition">Unlock Final Surprise ✨</button>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 11: GRAND FINALE ================= -->
+        <section id="page-11" class="page flex-col items-center justify-center glass-card rounded-3xl p-8 text-center">
+            <div id="gift-box-area" class="space-y-6">
+                <div class="w-20 h-20 bg-pink-100 text-pink-500 rounded-full flex items-center justify-center text-3xl mx-auto shadow-inner animate-bounce">🎁</div>
+                <h2 class="text-2xl font-bold text-gray-800 serif-font">Happy 18th Birthday, Vanjii! 🎉🎂</h2>
+                <p class="text-sm text-gray-600">You cleared the test! Tap to unwrap the final birthday wish!</p>
+                <button onclick="revealFinalMessage()" class="w-full py-3 bg-gradient-to-r from-pink-500 to-rose-400 text-white font-semibold rounded-2xl shadow-lg shadow-pink-500/30 hover:opacity-95 transition active:scale-95 cursor-pointer">Unwrap Gift 💖</button>
+            </div>
+
+            <div id="final-message-box" class="hidden space-y-4 text-left">
+                <div class="bg-white/80 p-6 rounded-2xl border border-pink-100 shadow-inner text-gray-700 text-sm leading-relaxed space-y-4 serif-font">
+                    <p class="font-bold text-gray-800 text-base">To the girl whose smile lights up everything around her: Happy 18th Birthday! ❤️</p>
+                    <p>Thank you for being the best part of my days, for all the endless laughs, the sweet arguments, and every little memory we've built together. May this year bring you all the success, happiness, and love you deserve.</p>
+                    <p class="font-semibold text-pink-600">Cheers to 18! 🥂✨</p>
+                </div>
+                <div class="text-right pt-2">
+                    <p class="text-xs font-bold text-gray-500 uppercase tracking-widest">From Your Bams Hemanth</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT CONTROLLER LOGIC -->
+    <script>
+        // Page Navigation Utility
+        function nextPage(pageNum) {
+            document.querySelectorAll('.page').forEach(p => {
+                p.classList.remove('active');
+            });
+            const target = document.getElementById(`page-${pageNum}`);
+            target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (pageNum === 11) {
+                triggerConfetti();
+            }
+        }
+
+        // Page 1 Security Check
+        function checkPage1() {
+            const val = document.getElementById('p1-input').value.trim();
+            const box = document.getElementById('p1-box');
+            const err = document.getElementById('p1-error');
+            if (val === '1508') {
+                nextPage(2);
+            } else {
+                box.classList.add('shake');
+                err.textContent = "Sorry madam, Try again!";
+                setTimeout(() => box.classList.remove('shake'), 400);
+            }
+        }
+
+        // Page 2 Validation & Sending to Web3Forms
+        function validatePage2() {
+            const vaultErr = document.getElementById('vault-error');
+
+            // 1. Check radios Q1 to Q4
+            let answersData = {};
+            for (let i = 1; i <= 4; i++) {
+                const selectedRadio = document.querySelector(`input[name="q${i}"]:checked`);
+                if (!selectedRadio) {
+                    vaultErr.textContent = `⚠️ Please answer question #${i} in Part 1!`;
+                    return;
+                }
+                answersData[`Question_${i}`] = selectedRadio.value;
+            }
+
+            // 2. Check Dropdowns (Vibe check)
+            const dropdowns = document.querySelectorAll('.yn-q');
+            let vibeIndex = 1;
+            for (let d of dropdowns) {
+                if (!d.value) {
+                    vaultErr.textContent = "⚠️ Please answer all questions in the Quick Vibe Check!";
+                    return;
+                }
+                answersData[`Vibe_Check_${vibeIndex}`] = d.value;
+                vibeIndex++;
+            }
+
+            // 3. Check Textareas (Secret vault)
+            const textareas = document.querySelectorAll('.secret-ta');
+            let keywordCount = 0;
+            let wordLimitExceeded = false;
+            let emptyFound = false;
+            let vaultIndex = 10;
+
+            textareas.forEach(ta => {
+                const val = ta.value.trim();
+                if (!val) emptyFound = true;
+                
+                const words = val.split(/\s+/).filter(Boolean);
+                if (words.length > 50) wordLimitExceeded = true;
+                
+                const matches = val.match(/\b(bams|bammardhi)\b/gi);
+                if (matches) {
+                    keywordCount += matches.length;
+                }
+
+                answersData[`Secret_Vault_Q${vaultIndex}`] = val;
+                vaultIndex++;
+            });
+
+            if (emptyFound) {
+                vaultErr.textContent = "⚠️ Please answer all questions in the Secret Response Vault!";
+                return;
+            }
+            if (wordLimitExceeded) {
+                vaultErr.textContent = "⚠️ Please keep answers under 50 words.";
+                return;
+            }
+            if (keywordCount > 1) {
+                vaultErr.textContent = "⚠️ Special nicknames can only be used once across all answers!";
+                return;
+            }
+
+            vaultErr.textContent = "Sending responses...";
+
+            // Prepare data payload for Web3Forms
+            const formData = {
+                access_key: "0bcbf133-3352-4d4f-9fb1-cab87d26d610", // Your unique key[cite: 1]
+                subject: "New Birthday Submission from Vanjii! 💌",
+                ...answersData
+            };
+
+            // Send data to Web3Forms API asynchronously
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(async (response) => {
+                let json = await response.json();
+                if (response.status === 200) {
+                    vaultErr.textContent = "";
+                    nextPage(3); // Move to the next page smoothly
+                } else {
+                    vaultErr.textContent = json.message || "Something went wrong sending data!";
+                }
+            })
+            .catch(error => {
+                console.error(error);
+                vaultErr.textContent = "Network error! Check your connection.";
+            });
+        }
+
+        // Page 3 Age Milestone Check
+        function checkPage3() {
+            const val = document.getElementById('p3-input').value.trim().toLowerCase();
+            const box = document.getElementById('p3-box');
+            const err = document.getElementById('p3-error');
+            if (val === '18' || val === '18 years') {
+                nextPage(4);
+            } else {
+                box.classList.add('shake');
+                err.textContent = "Hint: Ma Madam Age";
+                setTimeout(() => box.classList.remove('shake'), 400);
+            }
+        }
+
+        // Page 6 Nickname Gate Check
+        function checkPage6() {
+            const val = document.getElementById('p6-input').value.trim().toLowerCase();
+            const box = document.getElementById('p6-box');
+            const err = document.getElementById('p6-error');
+            if (val === 'madam') {
+                nextPage(7);
+            } else {
+                box.classList.add('shake');
+                err.textContent = "Sorry madam, Try again!";
+                setTimeout(() => box.classList.remove('shake'), 400);
+            }
+        }
+
+        // Generate 18 Wishes on Page 7 (Optional list)
+        window.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('wishes-container');
+            if (container) {
+                for (let i = 1; i <= 18; i++) {
+                    const div = document.createElement('div');
+                    div.className = "flex items-center gap-3 bg-white/60 p-3 rounded-2xl border border-pink-100 shadow-sm";
+                    div.innerHTML = `<span class="text-xs font-bold text-pink-500 w-6 text-center">#${i}</span><input type="text" class="wish-input w-full bg-transparent border-none focus:outline-none text-sm text-gray-700" placeholder="Wish #${i}...">`;
+                    container.appendChild(div);
+                }
+            }
+        });
+
+        // Page 8 Photo Unlock States
+        let p1Unlocked = false, p2Unlocked = false, p3Unlocked = false;
+
+        function unlockPhoto1(val) {
+            const blurCard = document.getElementById('p1-blur-card');
+            const status = document.getElementById('p1-status');
+            if (val > 85) {
+                blurCard.classList.remove('filter', 'blur-sm');
+                status.textContent = "Unlocked ✨";
+                status.className = "text-xs text-emerald-600 font-medium";
+                p1Unlocked = true;
+                checkAllPhotosUnlocked();
+            }
+        }
+
+        function checkPhoto2(choice) {
+            const status = document.getElementById('p2-status');
+            if (choice === 'Pure Angel') {
+                status.textContent = "Unlocked ✨";
+                status.className = "text-xs text-emerald-600 font-medium";
+                p2Unlocked = true;
+                checkAllPhotosUnlocked();
+            } else {
+                status.textContent = "Incorrect mood! Try again 🤭";
+            }
+        }
+
+        function unlockPhoto3() {
+            const status = document.getElementById('p3-status');
+            const btn = document.getElementById('p3-unlock-btn');
+            status.textContent = "Unlocked ✨";
+            status.className = "text-xs text-emerald-600 font-medium";
+            btn.textContent = "Yes ✨";
+            btn.disabled = true;
+            p3Unlocked = true;
+            checkAllPhotosUnlocked();
+        }
+
+        function checkAllPhotosUnlocked() {
+            if (p1Unlocked && p2Unlocked && p3Unlocked) {
+                const nextBtn = document.getElementById('p8-next-btn');
+                nextBtn.disabled = false;
+                nextBtn.className = "mt-6 w-full py-3 bg-gradient-to-r from-pink-500 to-rose-400 text-white font-semibold rounded-2xl shadow-lg shadow-pink-500/30 hover:opacity-95 transition active:scale-95 cursor-pointer";
+            }
+        }
+
+        // Page 10 Curiosity Gatekeeper Logic
+        function answerGate1(ans) {
+            const container = document.getElementById('gate-q1-container');
+            const err = document.getElementById('gate1-error');
+            const q2Container = document.getElementById('gate-q2-container');
+
+            if (ans === 'B') {
+                container.classList.add('shake');
+                err.textContent = "Sorry Madam, asala appointment lekapothe kastam!";
+                setTimeout(() => container.classList.remove('shake'), 400);
+            } else {
+                err.textContent = "";
+                container.style.opacity = '0.6';
+                container.style.pointerEvents = 'none';
+                q2Container.classList.remove('hidden');
+                setTimeout(() => q2Container.classList.remove('opacity-0'), 50);
+            }
+        }
+
+        function answerGate2(ans) {
+            const container = document.getElementById('gate-q2-container');
+            const err = document.getElementById('gate2-error');
+            const unlockBtn = document.getElementById('final-unlock-btn');
+
+            if (ans === 'B') {
+                container.classList.add('shake');
+                err.textContent = "Enti Madam, inthe na?";
+                setTimeout(() => container.classList.remove('shake'), 400);
+            } else {
+                err.textContent = "";
+                container.style.opacity = '0.6';
+                container.style.pointerEvents = 'none';
+                unlockBtn.disabled = false;
+                unlockBtn.className = "w-full py-3 bg-gradient-to-r from-pink-500 to-rose-400 text-white font-semibold rounded-2xl shadow-lg shadow-pink-500/30 hover:opacity-95 transition active:scale-95 cursor-pointer";
+            }
+        }
+
+        // Final Gift Reveal
+        function revealFinalMessage() {
+            document.getElementById('gift-box-area').style.display = 'none';
+            document.getElementById('final-message-box').classList.remove('hidden');
+            triggerConfetti();
+        }
+
+        // Confetti effect helper
+        function triggerConfetti() {
+            confetti({
+                particleCount: 120,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#f472b6', '#fb7185', '#e879f9', '#f43f5e']
+            });
+        }
+    </script>
+</body>
+</html>
